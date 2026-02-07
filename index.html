@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just Us ❤️</title>
+  <style>
+    @font-face {
+      font-family: 'Priestacy';
+      src: url('Priestacy.otf') format('opentype');
+    }
+
+    :root {
+      --bg: #14080e;
+      --accent: #c06a7a;
+      --soft: #f6e7d8;
+      --paper1: #f3e0b8;
+      --paper2: #e1c98f;
+      --ink: #2b1a12;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 600px at 50% -10%, #3b1622, var(--bg));
+      color: var(--soft);
+      font-family: 'Priestacy', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear forwards;
+      opacity: .7;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(.8); opacity:.8; }
+      to { transform: translateY(-110vh) scale(1.2); opacity:0; }
+    }
+
+    .card {
+      width: min(1100px, 94vw);
+      background: rgba(0,0,0,0.4);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+      animation: fadeIn .9s ease;
+    }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
+
+    .lock { text-align: center; padding: 40px 20px 60px; }
+    .lock h1 { font-size: 44px; margin-bottom: 8px; }
+    .lock p { opacity: 0.9; }
+    .hint { opacity: 0.7; margin-top: 8px; }
+
+    input[type=password] {
+      margin-top: 18px; padding: 14px 18px; font-size: 22px;
+      border-radius: 14px; border: none; outline: none; width: 220px;
+      text-align: center; font-family: 'Priestacy', cursive;
+    }
+
+    button {
+      margin-left: 10px; padding: 14px 22px; font-size: 20px;
+      border-radius: 14px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #e09aa6, var(--accent));
+      color: #2b0f16; font-family: 'Priestacy', cursive;
+    }
+
+    .error { color: #ff9aa8; margin-top: 10px; display:none; }
+    .content { display: none; }
+
+    .top {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center;
+    }
+
+    .song {
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px; padding: 14px; display: flex; gap: 14px; align-items: center;
+    }
+    .song img { width: 110px; height: 110px; object-fit: cover; border-radius: 14px; }
+    .song .meta { font-size: 22px; }
+
+    /* burnt paper */
+    .letter-wrap {
+      margin-top: 30px;
+      background: linear-gradient(180deg, var(--paper1), var(--paper2));
+      border-radius: 20px;
+      padding: 36px 44px;
+      color: var(--ink);
+      position: relative;
+      box-shadow:
+        inset 0 0 0 2px rgba(0,0,0,0.08),
+        inset 0 0 40px rgba(120,60,20,0.35),
+        0 22px 50px rgba(0,0,0,0.45);
+    }
+    .letter-wrap:before {
+      content:"";
+      position:absolute; inset:0;
+      border-radius:20px;
+      background:
+        radial-gradient(120px 40px at 10% 0%, rgba(90,40,10,.35), transparent 60%),
+        radial-gradient(120px 40px at 90% 0%, rgba(90,40,10,.35), transparent 60%),
+        radial-gradient(120px 40px at 10% 100%, rgba(90,40,10,.35), transparent 60%),
+        radial-gradient(120px 40px at 90% 100%, rgba(90,40,10,.35), transparent 60%);
+      pointer-events:none;
+      mix-blend-mode:multiply;
+    }
+
+    .letter {
+      max-width: 980px;
+      margin: 0 auto;
+      font-size: 24px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    /* typing effect */
+    .typing::after { content: '▌'; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50%{opacity:0} }
+
+    .video {
+      margin-top: 28px; text-align:center;
+    }
+    .video video {
+      width: 100%; max-width: 720px; border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.6);
+    }
+
+    .gallery {
+      margin-top: 28px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+    }
+    .gallery img {
+      width: 100%; height: 280px; object-fit: cover; border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      transition: transform .4s ease;
+    }
+    .gallery img:hover { transform: scale(1.03); }
+
+    .hearts { text-align:center; margin-top: 18px; opacity:0.9; }
+
+    @media (max-width: 820px) { .top { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="lock" id="lock">
+      <h1>🔒 For You</h1>
+      <p>Little hints, little hearts, one secret ✨</p>
+      <div>
+        <input id="pass" type="password" placeholder="••••••" />
+        <button id="unlock">Unlock 💗</button>
+      </div>
+      <div class="hint">hint: nuvuu naku propose chesiina roju 😁</div>
+      <div class="error" id="err">chii wrong 🥺</div>
+    </div>
+
+    <div class="content" id="content">
+      <div class="top">
+        <div class="song">
+          <img src="1.jpg" alt="1" />
+          <div class="meta">K.🎶<br/>— playing just for You</div>
+        </div>
+        <div style="font-size:26px; text-align:center;">Just us. Our moments. Forever vibes 💞</div>
+      </div>
+
+      <div class="letter-wrap">
+        <div class="letter typing" id="letter"></div>
+      </div>
+
+      <div class="video">
+        <!-- add your video file name here -->
+        <!-- <video src="K.mp4" controls></video> -->
+      </div>
+
+      <div class="gallery">
+        <img src="photo1.jpg" />
+        <img src="photo2.png" />
+        <img src="photo3.jpg" />
+        <img src="photo4.png" />
+      </div>
+
+      <div class="hearts">💗 💞 💖 💘 💓</div>
+    </div>
+  </div>
+
+  <audio id="audio" src="K..mp3" preload="auto"></audio>
+
+  <script>
+    const PASSWORD = '110824';
+    const text = `Dear Kruthika,
+                  My love and na future wife .Your the best thing that happed to me asalu nuvu na life laki rakapoi unte ipuduki edho papu gadi laga Inka epadiki singile ey unta Anukunta kuchunetodini.kani adhi avale.nuvu na life laki ochinav and nuvu ochinapadi nunchiina life motham happyyyy hapyyyyyy. asalu ni gurunchi alochinchani roje ledhu and ni gurunchi think cheyani second a ledhu roju anthaaa nuve.week antha nuve.month antha nuve. year antha nuvee.asaluu mothaniki nuve nuve nuve and intla ne undalii inka epati nuvu nathone undali. oka movie untadhi premiste ani nuve nanu odhileste a movie lo unna pichodi laga ipotha.asalu nuvu lekapothe etla untano thought kuda process aithale. I LOVE YOUU SOO FUCKING MUCH AND I WANT TO BE WITHH YOU FOREVERR. AND I MISS YOUU EVERYY SECOND
+
+Asalu manam fist dating start chesi napudu ekuva rojulu date cheyamu anukunna and honestly nuvu 10th ipoinaka break up chepestav emo ani anukunna first lo kanii manam first time kiss cheskunapudu inka ninnu epatiki odhaladhu ani fix ipoinaaa.manaki first time fight indhi chudu Apudu edho full thitesna kanii chala badha indhii .asaluu nuvu school la unapudu em antha cheyalee endhuku ante Apudu naku siggu unde kani ipudu anpistundhi apude manchiga undalsindhi manam anii .I MISSSD YOUUU SOO MUCHHH BABYYYYYY.
+
+Ma intla intha show cheyaka poi unte epudu kalsetodini kani ma itla mental olu full showww.nuvuu school ochinavchudu kalvaniki Apudu wait chey mana ka ninnuu pt period untadhi Apudu osta  anii dhani mundhi period ithe nenu full excitement la unde ma friends ki telusu etla unde no nenu. 
+itha attach evarikii kale nenu nike inaaaaa and I want it to be like ths forever nenu sache Dhaka. I love youuuuuuuu
+
+Nenu epudu anuko okaa ammai  boobs inka body feel itha anii kanii nivii ina and I enjoyed every bit offf ittt nakuu ipudu ninnuuu kiss cheyalii ani undhiii😭😭😭.naku ni boobs touch chesi lick cheyali ani undiiiiiiii.
+
+Asalu manamuu night call la unde ga babyy babyy anii matladukuntaaa Apudu ithe naku endhooo manchiii feeling ochiunde fullll .
+anddd manam enthaa godava padinaa eyy extict ki poiinaa manam vidupovadu we fix and stay together forever and everrr♾️♾️♾️.
+
+I LOVE YOUUU BABBYYY AND I MISS YOUUU
+Yours Nithvik!.`;
+
+    const unlockBtn = document.getElementById('unlock');
+    const passInput = document.getElementById('pass');
+    const lock = document.getElementById('lock');
+    const content = document.getElementById('content');
+    const err = document.getElementById('err');
+    const audio = document.getElementById('audio');
+    const letterEl = document.getElementById('letter');
+
+    function typeLetter() {
+      let i = 0;
+      letterEl.textContent = '';
+      const t = setInterval(()=>{
+        letterEl.textContent += text[i];
+        i++;
+        if(i >= text.length) clearInterval(t);
+      }, 22);
+    }
+
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = Math.random() > .5 ? '💗' : '💞';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.animationDuration = 6 + Math.random()*6 + 's';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 12000);
+    }
+
+    function tryUnlock() {
+      if (passInput.value === PASSWORD) {
+        err.style.display = 'none';
+        lock.style.display = 'none';
+        content.style.display = 'block';
+        audio.currentTime = 0; audio.play().catch(()=>{});
+        typeLetter();
+        setInterval(spawnHeart, 700);
+      } else err.style.display = 'block';
+    }
+
+    unlockBtn.addEventListener('click', tryUnlock);
+    passInput.addEventListener('keydown', e => e.key==='Enter' && tryUnlock());
+  </script>
+</body>
+</html>
+
